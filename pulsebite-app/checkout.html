@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseBite Mobile - Checkout</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="checkout">
+
+  <div class="phone-frame">
+    <div class="status-bar">
+      <span>09:41</span>
+      <span>PulseBite PH</span>
+      <span>📶 5G 🔋</span>
+    </div>
+
+    <div id="toast" class="toast">Notification</div>
+
+    <div class="screen active">
+      <div class="top-header">
+        <div class="header-row no-margin">
+          <a href="dashboard.html" class="back-btn">← Back</a>
+          <span class="checkout-title">Checkout & Order Review</span>
+          <span>🛒</span>
+        </div>
+      </div>
+
+      <div class="checkout-body">
+        <div class="section-title">Delivery Address</div>
+        <div class="box-card">
+          <div class="bold-white" id="checkout-address">📍 Address</div>
+          <div class="eta-text">⏱️ ETA: 20-30 mins (ASAP Delivery)</div>
+          <div class="edit-link" onclick="editAddressPrompt()">Edit Delivery Address</div>
+        </div>
+
+        <div class="section-title">Order Summary</div>
+        <div class="box-card">
+          <div id="checkout-items-list" class="checkout-items-container"></div>
+          <div class="promo-row">
+            <input type="text" id="promo-code-input" class="form-input promo-input" placeholder="Enter Promo / Student Code (STUDENT50)">
+            <button class="btn-small" onclick="applyPromoCode()">Apply</button>
+          </div>
+        </div>
+
+        <div class="section-title">Payment Summary</div>
+        <div class="box-card">
+          <div class="ledger-row"><span>Subtotal:</span><span id="summary-subtotal">₱0.00</span></div>
+          <div class="ledger-row"><span>Delivery Fee (BGC Hub):</span><span id="summary-delivery">₱49.00</span></div>
+          <div class="ledger-row discount-text" id="discount-row"><span>Promo Discount:</span><span id="summary-discount">-₱50.00</span></div>
+          <div class="ledger-total"><span>Total Amount:</span><span id="summary-total">₱0.00</span></div>
+        </div>
+
+        <div class="section-title">Select Payment Method</div>
+        <div class="payment-radio-group">
+          <label class="radio-option"><input type="radio" name="paymethod" value="GCash" checked> GCash</label>
+          <label class="radio-option"><input type="radio" name="paymethod" value="Maya"> Maya</label>
+          <label class="radio-option"><input type="radio" name="paymethod" value="Cash On Delivery"> Cash On Delivery</label>
+        </div>
+
+        <button class="btn-main" id="btn-pay-now" onclick="processOrderPayment()">🔒 PAY ₱0.00 NOW</button>
+
+        <div class="section-title">Customer Care & Driver Notes</div>
+        <input type="text" id="driver-note" class="form-input note-input" placeholder="Gate Code / Lobby / Guard Instructions...">
+
+        <div class="support-buttons">
+          <div class="btn-outline" onclick="openChatModal('Driver')">💬 Message Driver</div>
+          <div class="btn-outline" onclick="openChatModal('24/7 Support')">🎧 24/7 Live Support</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE CHAT MODAL -->
+    <div id="chat-modal" class="modal-overlay">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h3 id="modal-title">🎧 PulseBite Live Support</h3>
+          <span class="close-btn" onclick="closeChatModal()">✕</span>
+        </div>
+        <div id="chat-messages" class="chat-box">
+          <div class="msg bot">Hi! Connected to PulseBite PH Dispatch. How can we help with your order today?</div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="chat-input" class="form-input" placeholder="Type message or gate instructions...">
+          <button class="btn-small" onclick="sendChatMessage()">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseBite Mobile - Login & Sign Up</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="login">
+
+  <div class="phone-frame">
+    <div class="status-bar">
+      <span>09:41</span>
+      <span>PulseBite PH</span>
+      <span>📶 5G 🔋</span>
+    </div>
+
+    <div id="toast" class="toast">Notification</div>
+
+    <!-- LOGIN VIEW -->
+    <div id="view-login" class="screen active">
+      <div class="auth-container">
+        <div class="auth-header">
+          <div class="logo-box small-logo">
+            <svg class="logo-svg small-svg" viewBox="0 0 24 24">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+          </div>
+          <h2>Welcome to PulseBite</h2>
+          <p>Sign in with your registered account</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="login-email" class="form-input" placeholder="Enter your registered email">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="login-pass" class="form-input" placeholder="Enter your password">
+        </div>
+
+        <button class="btn-main" onclick="handleLogin()">LOGIN</button>
+
+        <div class="auth-switch">
+          Don't have an account yet? <span onclick="toggleAuthBox('signup')">Sign Up Here</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIGN UP VIEW -->
+    <div id="view-signup" class="screen">
+      <div class="auth-container">
+        <div class="auth-header">
+          <h2>Create Account</h2>
+          <p>Sign up to customize your fitness meal plan</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" id="reg-name" class="form-input" placeholder="Enter your full name">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="reg-email" class="form-input" placeholder="Enter your email address">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Delivery Address (PH)</label>
+          <input type="text" id="reg-address" class="form-input" placeholder="e.g., 26th St, High Street, BGC, Taguig">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Primary Fitness Goal</label>
+          <select id="reg-goal" class="form-input">
+            <option value="High Protein">💪 High Protein (Muscle Gain)</option>
+            <option value="Keto">🥑 Keto / Low-Carb (Fat Loss)</option>
+            <option value="Gluten-Free">🌾 Gluten-Free Clean Eating</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="reg-pass" class="form-input" placeholder="Create a password">
+        </div>
+
+        <button class="btn-main" onclick="handleSignUp()">SIGN UP</button>
+
+        <div class="auth-switch">
+          Already have an account? <span onclick="toggleAuthBox('login')">Back to Login</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
